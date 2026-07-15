@@ -1,9 +1,21 @@
 // src/lore.js — lore generation
 // wraps the model call. abstraction lets us mock it cleanly in tests.
+//
+// DEV_LORE_MODE env var:
+//   "real" (default) — call the m3 api at M3_API_URL
+//   "placeholder" — generate a deterministic placeholder from the first act.
+//                   used for local dev where workerd can't reach host mocks.
+//                   the artifact still works; the prose is just less lyrical.
 
 import { LORE_SYSTEM_PROMPT, buildLoreUserPrompt } from "./prompts.js";
 
 export async function generateLore({ env, chosen_name, prior_lore, acts }) {
+  const mode = env.DEV_LORE_MODE || "real";
+
+  if (mode === "placeholder") {
+    return placeholderLore({ chosen_name, acts });
+  }
+
   // strip prior_lore if it's empty
   const prior = prior_lore && prior_lore.trim() ? prior_lore : null;
   const userPrompt = buildLoreUserPrompt({
@@ -46,4 +58,29 @@ export async function generateLore({ env, chosen_name, prior_lore, acts }) {
     "";
   if (!text) throw new Error("lore api returned empty content");
   return text;
+}
+
+// placeholder: derive a short, lore-shaped paragraph from the acts.
+// tone mirrors the system prompt so the artifact reads consistently.
+function placeholderLore({ chosen_name, acts }) {
+  const count = acts.length;
+  const subject = chosen_name.startsWith("the ")
+    ? chosen_name
+    : chosen_name;
+  const fragments = acts
+    .map((a) => {
+      // take the first sentence of each act, lowercase first letter
+      const first = a.split(/[.!?]/)[0].trim();
+      return first.charAt(0).toLowerCase() + first.slice(1);
+    })
+    .slice(0, 3);
+  const behaviors = fragments.length
+    ? fragments.join("; ") + "."
+    : "they show up.";
+  return (
+    `${subject.charAt(0).toUpperCase() + subject.slice(1)} tends to show up. ` +
+    `across ${count} act${count === 1 ? "" : "s"} the ledger has begun to learn ` +
+    `their shape: ${behaviors} ` +
+    `what's distinctive is the consistency. the ledger will keep watching.`
+  );
 }

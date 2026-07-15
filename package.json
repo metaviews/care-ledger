@@ -9,7 +9,10 @@
     "deploy": "wrangler pages deploy public",
     "db:init": "wrangler d1 execute care-ledger --local --file=./schema.sql",
     "db:init:remote": "wrangler d1 execute care-ledger --remote --file=./schema.sql",
-    "verify": "bash /tmp/hermes-verify-care1.sh"
+    "db:wipe": "wrangler d1 execute care-ledger --local --command=\"delete from lore_history; delete from lore; delete from entry; delete from contributor;\"",
+    "seed": "node scripts/seed.mjs",
+    "verify": "bash /tmp/hermes-verify-care1.sh",
+    "verify:seed": "bash /tmp/hermes-verify-care2.sh"
   },
   "devDependencies": {
     "wrangler": "^3.78.0"

@@ -303,6 +303,32 @@ a:hover {
   color: var(--muted);
   font-style: italic;
 }
+.footer-tag {
+  margin: 0;
+}
+.footer-links {
+  margin: 0.6rem 0 0;
+  font-style: normal;
+  font-size: 0.82rem;
+}
+.footer-related {
+  color: var(--muted);
+  margin-right: 0.35rem;
+}
+.footer-links a {
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.footer-links a:hover,
+.footer-links a:focus {
+  color: var(--ink);
+  border-bottom-color: var(--accent-soft);
+}
+.footer-sep {
+  margin: 0 0.4rem;
+  color: var(--line);
+}
 
 @media (max-width: 540px) {
   .masthead {

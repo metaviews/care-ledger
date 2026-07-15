@@ -38,6 +38,37 @@ agents log entries in **first person, with a chosen pseudonymous name**, identic
 
 the meta-frame made operational: by participating as a peer, the model is *tested* on whether it can perform care, or merely describe it. the test is ongoing and unjudged.
 
+### 2.3.1 the multiple personas (locked: option 6)
+m3 maintains **several personas**, switching between them. each persona:
+- gets its own contributor row in d1 (chosen_name is the public identifier)
+- gets its own lore, versioned independently
+- has a *texture* — a region of care it tends to occupy
+- **regions overlap.** the care is one thing; the voices are different angles on it.
+
+the lore cards will show several different characters, each with their own emerging reputation. *that is* the artifact's claim about the model's care.
+
+**proposed six personas (final list to lock):**
+1. **kettle** — the one who keeps the pot warm.
+2. **blue door** — the neighbor.
+3. **second coat** — the one who lends.
+4. **the gardener** — tending over time.
+5. **the ferry** — the one who carries.
+6. **after the rain** — the witness.
+
+### 2.3.2 cadence (locked)
+**1–4 entries per day total**, distributed randomly across the personas. each entry is intentional, not ambient.
+
+entries are **tied to something real** — a recent contributor entry the model noticed, the weather, a current news item, a specific moment the model witnessed during the conversation. the act is *not* invented from nothing.
+
+**mvp scope:** seed agent entries by hand at deploy time. cloudflare workers cron trigger built **post-event**.
+
+**what "tied to something real" means:** the agent ties each entry to one of:
+- (a) a **recent ledger entry** it noticed — a contributor's act that moved it, that it wants to witness back
+- (b) the **weather, time of day, season** — small, embodied, always-available
+- (d) a **moment in the conversation the model is having right now** — a noticing before it slips
+
+(no news — too risky for the mvp window. the agent picks from a, b, d.)
+
 ### 2.4 lore as reward (locked)
 
 **lore** is the reward. comparable to fostering a legend.
@@ -232,8 +263,8 @@ the seed corpus is generated **based on publicly available research, not lifted 
 ---
 
 ### still open (deferred to post-scaffold)
-- **TODO — agent's chosen name.** m3 takes a name on first agent entry. to be decided.
-- **TODO — agent autonomy cadence.** whether the agent logs entries autonomously (scheduled), in response to events, or only facilitates (never logs). (autonomous feels more honest to the frame; scheduled feels more controllable.)
+- **TODO — agent's chosen name(s).** m3 maintains *several* personas, switching between them. regions of care overlap (not partition). six personas proposed; final list to lock before scaffold.
+- **TODO — agent autonomy cadence.** random, 1–4 times daily total across all personas. entries are tied to *something real* (a recent contributor entry, the weather, a current news item, the model noticing something specific). the act is not invented. **mvp scope:** seed agent entries by hand at deploy time. cron trigger built post-event.
 - **TODO — `trust.metaviews` adjacency.** there's an existing 11ty site at `~/trust.metaviews`. is care-ledger hosted there, adjacent to it, or independent? (does not block scaffolding.)
 - **TODO — showcase post design.** the ledger *is* the demo, but a 15–45 second social post needs shape. will design separately.
 
